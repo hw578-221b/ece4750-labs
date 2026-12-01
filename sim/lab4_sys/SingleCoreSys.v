@@ -62,10 +62,6 @@ module lab4_sys_SingleCoreSys
   output logic          dcache_miss
 );
 
-  //''' LAB TASK '''''''''''''''''''''''''''''''''''''''''''''''''''''''''
-  // Instantiate and connect processor and caches
-  //''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''
-
   mem_req_4B_t icache_reqstream_msg, dcache_reqstream_msg;
   mem_resp_4B_t icache_respstream_msg, dcache_respstream_msg;
 

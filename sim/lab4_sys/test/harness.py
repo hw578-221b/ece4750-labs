@@ -192,4 +192,4 @@ def run_mcore_test(Sys, gen_test, delays=False, cmdline_opts=None, num_cores=4, 
     asm_prog = gen_test if isinstance(gen_test, str) else gen_test()
     mem_image = assemble(asm_prog)
     th.load(mem_image)
-    run_sim(th, cmdline_opts, duts=['sys'])
+    run_sim(th, cmdline_opts, print_line_trace=False, duts=['sys'])

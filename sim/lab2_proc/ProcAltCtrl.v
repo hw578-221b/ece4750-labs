@@ -17,6 +17,7 @@ module lab2_proc_ProcAltCtrl
   // Instruction Memory Port
 
   output logic        imem_reqstream_val,
+  // not gated to anything here!!! okay since there is a 2-entry imem queue and process can't generate more than two imem request before receiving imem's response!
   input  logic        imem_reqstream_rdy,
   input  logic        imem_respstream_val,
   output logic        imem_respstream_rdy,
@@ -207,6 +208,9 @@ module lab2_proc_ProcAltCtrl
   // signal because we don't want to send out imem request when we are
   // resetting.
 
+  // jump or taken branch deliberately overrides the response stall
+  // When squash_F = 1, the processor generates the target request even if the wrong-path response has not arrived!
+  // That's why imem queue need two entries!!!
   assign imem_reqstream_val  = ( !stall_F || squash_F ) && !reset;
   assign imem_respstream_rdy = !stall_F || squash_F;
 
@@ -768,7 +772,7 @@ module lab2_proc_ProcAltCtrl
     end
 
   // ostall due to dmem_respstream not valid
-
+  // dmem_type_M != nr includes both loads and stores
   assign ostall_M = val_M && ( dmem_type_M != nr ) && !dmem_respstream_val;
 
   // stall M

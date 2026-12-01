@@ -18,6 +18,9 @@
 // _RISCV will only be defined when cross-compiling for RISCV.
 //
 
+// L directly before a string or character literal tells the compiler to treat it as a wide string 
+// or wide character of type wchar_t rather than a standard char
+
 #ifndef ECE4750_WPRINT_H
 #define ECE4750_WPRINT_H
 
