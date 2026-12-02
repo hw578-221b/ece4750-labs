@@ -5,12 +5,8 @@
 #include "ubmark-sort.h"
 #include "ece4750.h"
 
-//''' LAB TASK '''''''''''''''''''''''''''''''''''''''''''''''''''''''''''
-// Implement helper functions here
-//''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''
-
 // pass the array element directly, swap the array elements in place
-void swap(int* a, int* b)
+inline void swap(int* a, int* b)
 {
   int tmp;
   
@@ -23,7 +19,7 @@ void swap(int* a, int* b)
 
 // helper function to create max heap
 // assume that the left and right subtrees are already valid max heaps
-void heapify(int* arr, int root, int size)
+inline void heapify(int* arr, int root, int size)
 {
   int left = (root << 1) + 1;
   int right = (root << 1) + 2;
@@ -45,7 +41,7 @@ void heapify(int* arr, int root, int size)
   }
 }
  
-void build_max_heap(int* arr, int size)
+inline void build_max_heap(int* arr, int size)
 {
   // starting from last non-leaf node (for an array with at least 2 elements)
   for(int i = (size >> 1) - 1; i>=0; i--) {
