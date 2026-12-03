@@ -71,8 +71,8 @@ module lab4_sys_SingleCoreSys
   logic icache_reqstream_val, icache_reqstream_rdy, icache_respstream_val, icache_respstream_rdy;
   logic dcache_reqstream_val, dcache_reqstream_rdy, dcache_respstream_val, dcache_respstream_rdy;
 
-  lab2_proc_ProcAlt#(1, 0) proc
-  //lab2_proc_ProcAltBTB#(1, 0) proc
+  //lab2_proc_ProcAlt#(1, 0) proc
+  lab2_proc_ProcAltBTB#(1, 0) proc
   (              
     .imem_reqstream_msg(icache_reqstream_msg), 
     .imem_reqstream_val(icache_reqstream_val), 
@@ -95,8 +95,8 @@ module lab4_sys_SingleCoreSys
     .*
   );
 
-  lab3_mem_CacheAlt#(1) icache
-  //lab3_mem_CacheAltOp1#(1) icache
+  //lab3_mem_CacheAlt#(1) icache
+  lab3_mem_CacheAltOp1#(1) icache
   (
     .proc2cache_reqstream_msg(icache_reqstream_msg), 
     .proc2cache_reqstream_val(icache_reqstream_val), 
@@ -117,8 +117,8 @@ module lab4_sys_SingleCoreSys
     .*
   );
 
-  lab3_mem_CacheAlt#(1) dcache
-  //lab3_mem_CacheAltOp1#(1) dcache
+  //lab3_mem_CacheAlt#(1) dcache
+  lab3_mem_CacheAltOp1#(1) dcache
   (
     .proc2cache_reqstream_msg(dcache_reqstream_msg), 
     .proc2cache_reqstream_val(dcache_reqstream_val), 

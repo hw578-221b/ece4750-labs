@@ -367,6 +367,20 @@ module lab2_proc_ProcAltBTB
     //================================================================
     //                line trace for BTB testing
     //================================================================
+    if ( !ctrl.val_F )
+      vc_trace.append_chars( trace_str, " ", 8 );
+    else if ( ctrl.squash_F ) begin
+      vc_trace.append_str( trace_str, "/" );
+      vc_trace.append_chars( trace_str, " ", 8-1 );
+    end else if ( ctrl.stall_F ) begin
+      vc_trace.append_str( trace_str, "#" );
+      vc_trace.append_chars( trace_str, " ", 8-1 );
+    end else begin
+      $sformat( str, "%x", dpath.pc_F );
+      vc_trace.append_str( trace_str, str );
+    end
+    vc_trace.append_str( trace_str, "|" );
+    
     if ( !ctrl.val_D )
       vc_trace.append_chars( trace_str, " ", 23 );
     else if ( ctrl.squash_D ) begin
