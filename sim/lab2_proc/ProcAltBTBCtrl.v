@@ -212,6 +212,7 @@ module lab2_proc_ProcAltBTBCtrl
   // stall and squash in F
 
   assign stall_F  = val_F && ( ostall_F  || ostall_D || ostall_X || ostall_M || ostall_W );
+  assign stall_other_F = val_F && (ostall_D || ostall_X || ostall_M || ostall_W );
   assign squash_F = val_F && ( osquash_D || osquash_X );
 
   // We drop the imem response when we are getting squashed
@@ -224,7 +225,8 @@ module lab2_proc_ProcAltBTBCtrl
   // resetting.
 
   assign imem_reqstream_val  = ( !stall_F || squash_F ) && !reset;
-  assign imem_respstream_rdy = !stall_F || squash_F;
+  // avoid resp_rdy depend on resp_val
+  assign imem_respstream_rdy = !stall_other_F|| squash_F;
 
   // Valid signal for the next stage (stage D)
 
