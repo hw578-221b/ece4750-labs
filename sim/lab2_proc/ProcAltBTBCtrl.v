@@ -210,7 +210,7 @@ module lab2_proc_ProcAltBTBCtrl
   assign ostall_F = val_F && !imem_respstream_val;
 
   // stall and squash in F
-
+  logic stall_other_F;
   assign stall_F  = val_F && ( ostall_F  || ostall_D || ostall_X || ostall_M || ostall_W );
   assign stall_other_F = val_F && (ostall_D || ostall_X || ostall_M || ostall_W );
   assign squash_F = val_F && ( osquash_D || osquash_X );
